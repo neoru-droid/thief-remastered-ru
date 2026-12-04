@@ -4,7 +4,7 @@
 
 ## Скачать
 
-**[Скачать русификатор v1.0 (ZIP, 81.65 МБ)](https://github.com/neoru-droid/thief-remastered-ru/releases/latest/download/ThiefRemastered-RU-v1.0.zip)** · [Все версии](https://github.com/neoru-droid/thief-remastered-ru/releases) · [Как установить](#установка) · [VirusTotal (0 / 65)](https://www.virustotal.com/gui/file/b455e1b149f2ba02a45124b4be0f719ae5e72e02fe45c8c6d0d12363e3563c35)
+**[Скачать русификатор v1.0 (ZIP, 81.65 МБ)](https://github.com/neoru-droid/thief-remastered-ru/releases/latest/download/ThiefRemastered-RU-v1.0.zip)** · [Все версии](https://github.com/neoru-droid/thief-remastered-ru/releases) · [Как установить](#установка) · [Руководство в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3850479662) · [VirusTotal (0 / 65)](https://www.virustotal.com/gui/file/b455e1b149f2ba02a45124b4be0f719ae5e72e02fe45c8c6d0d12363e3563c35)
 
 Проверено на актуальной версии в Steam (AppID `4200960`, сборка `27108750`, Windows и Steam Deck). Музей «Хранилище» (старые сканы журналов и материалы 1998 года) остался на английском, как и в других локализациях игры, но кнопки его меню переведены.
 
