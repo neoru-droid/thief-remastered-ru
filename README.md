@@ -7,7 +7,7 @@
 - **[Русификатор основной игры v1.2 (ZIP, 81.88 МБ)](https://github.com/neoru-droid/thief-remastered-ru/releases/latest/download/ThiefRemastered-RU-v1.2.zip)** · [VirusTotal (0 / 64)](https://www.virustotal.com/gui/file/42115b56f9ade9c8e8e419bad3a2606589d58cff6d51d10c6fd0005155e8dabd)
 - **[Русификатор The Black Parade v1.0 (ZIP, 29.07 МБ)](https://github.com/neoru-droid/thief-remastered-ru/releases/latest/download/ThiefBlackParade-RU-v1.0.zip)** · [VirusTotal (0 / 64)](https://www.virustotal.com/gui/file/beecd6faafb78ef3b27577f127c65f82c652e5d60ad7a8f665502fb2c23f7fc4)
 
-[Все версии](https://github.com/neoru-droid/thief-remastered-ru/releases) · [Как установить](#установка) · [Руководство в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3850479662)
+[Все версии](https://github.com/neoru-droid/thief-remastered-ru/releases) · [Как установить](#установка) · [Руководство в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3850479662) · [Гайд The Black Parade в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3851068778)
 
 Проверено на актуальной версии в Steam (сборка `27108750`, Windows и Steam Deck). Обновление v1.2 ставится прямо поверх прошлых версий без переустановки игры. Перевод **The Black Parade** работает и вместе с основным русификатором, и отдельно.
 
