@@ -5,7 +5,7 @@
 ## Скачать
 
 - **[Русификатор основной игры v1.3 (ZIP, 98.20 МБ)](https://github.com/neoru-droid/thief-remastered-ru/releases/latest/download/ThiefRemastered-RU-v1.3.zip)** · [VirusTotal (0 / 64)](https://www.virustotal.com/gui/file/cfc131e143687b61359614d5384568d255dfc545054cfb4110459f6d58b198ab)
-- **[Русификатор The Black Parade v1.0 (ZIP, 29.07 МБ)](https://github.com/neoru-droid/thief-remastered-ru/releases/download/v1.2/ThiefBlackParade-RU-v1.0.zip)** · [VirusTotal (0 / 64)](https://www.virustotal.com/gui/file/beecd6faafb78ef3b27577f127c65f82c652e5d60ad7a8f665502fb2c23f7fc4)
+- **[Русификатор The Black Parade v1.0 (ZIP, 29.07 МБ)](https://github.com/neoru-droid/thief-remastered-ru/releases/latest/download/ThiefBlackParade-RU-v1.0.zip)** · [VirusTotal (0 / 64)](https://www.virustotal.com/gui/file/beecd6faafb78ef3b27577f127c65f82c652e5d60ad7a8f665502fb2c23f7fc4)
 
 [Все версии](https://github.com/neoru-droid/thief-remastered-ru/releases) · [Как установить](#установка) · [Руководство в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3850479662) · [Гайд The Black Parade в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3851068778)
 
