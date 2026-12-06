@@ -38,7 +38,7 @@
 ### Основная игра (Windows и Steam Deck)
 
 1. Скачайте и распакуйте `ThiefRemastered-RU-v1.2.zip` в любую временную папку.
-2. На Windows запустите `ThiefRemastered-RU-Install.bat` - установщик сам найдёт игру в Steam, сохранит резервную копию и поставит перевод. На Steam Deck / Linux выполните в терминале `./install-steamdeck.sh`.
+2. На Windows запустите `ThiefRemastered-RU-Install.bat` - установщик сам найдёт игру в Steam, сохранит резервную копию и поставит перевод (если игра установлена в другой папке, не из Steam или из GOG, выберите её кнопкой **«Обзор...»**). На Steam Deck / Linux выполните в терминале `./install-steamdeck.sh`.
 3. Если игра открылась на английском, выберите **Русский** в `Options -> Game -> Language`.
 4. Чтобы удалить перевод, запустите установщик повторно и нажмите **Вернуть оригинал** (на Steam Deck: `./install-steamdeck.sh --uninstall`).
 
