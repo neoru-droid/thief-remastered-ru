@@ -187,7 +187,6 @@
 
 - [Rage in Peace](https://github.com/neoru-droid/rage-in-peace-ru)
 - [Am I Nima](https://github.com/neoru-droid/am-i-nima-ru) · [Руководство в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3847378430)
-- [HARMA](https://github.com/neoru-droid/harma-ru) · [Руководство в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3846639642)
 - [Rekindled: Cozy Tavern Life](https://github.com/neoru-droid/rekindled-ru)
 - [The Magus Circle](https://github.com/neoru-droid/the-magus-circle-ru)
 - [Playrooms](https://github.com/neoru-droid/playrooms-ru) · [Руководство в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3844623165)
