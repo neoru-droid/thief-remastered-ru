@@ -1,29 +1,31 @@
 # Thief: The Dark Project Remastered + The Black Parade - Русификатор и озвучка
 
-Полный перевод **Thief: The Dark Project Remastered** (классический **Thief Gold** с выбором перевода **DarkFate** или **neoru-droid**, новая кампания **«Тусклое зеркало»** и музей **«Хранилище»**), отдельные пакеты русской озвучки **Thief Gold** (диалоги **WebCool** и сюжетные ролики в 1080p), полный перевод сюжетной кампании **The Black Parade** (`v1.1`, выбор перевода **Dark Fate Team** или **neoru-droid**) и отдельный пакет её русской озвучки от **Dark Fate Team**.
+Полный перевод **Thief: The Dark Project Remastered** (классический **Thief Gold** с выбором перевода **DarkFate** или **neoru-droid**, новая кампания **«Тусклое зеркало»** и музей **«Хранилище»**), отдельные пакеты русской озвучки **Thief Gold** (диалоги **WebCool** и сюжетные ролики в 1080p), полный перевод сюжетной кампании **The Black Parade** (`v1.2`, выбор перевода **Dark Fate Team** или **neoru-droid**) и отдельный пакет её русской озвучки от **Dark Fate Team**.
 
 ## Скачать
 
-- **[Русификатор текста, карт и текстур v1.6 (ZIP, 98.22 МБ)](https://github.com/neoru-droid/thief-remastered-ru/releases/latest/download/ThiefRemastered-RU-v1.6.zip)** · [VirusTotal (0 / 65)](https://www.virustotal.com/gui/file/3e56d9fdd312ea25391fa6790c1846dc5a0c09e6f75bd405c4219feae5c7854c)
+- **[Русификатор текста, карт и текстур v1.7 (ZIP, 98.44 МБ)](https://github.com/neoru-droid/thief-remastered-ru/releases/latest/download/ThiefRemastered-RU-v1.7.zip)** · [VirusTotal (0 / 64)](https://www.virustotal.com/gui/file/600fc7a7763e238587dc7d4d1718f0b86ebad50bb908765a68a72d6c32615aa7)
 - **[Русская озвучка диалогов Thief Gold - WebCool v1.0.1 (ZIP, 79.62 МБ)](https://github.com/neoru-droid/thief-remastered-ru/releases/latest/download/ThiefRemastered-Voice-WebCool-v1.0.1.zip)** · [VirusTotal (0 / 64)](https://www.virustotal.com/gui/file/9913247c363ee0b655c729d4a63fde9f541b9763a85b94da13a131434901863f)
 - **[Русская озвучка сюжетных роликов 1080p v1.0 (ZIP, 637.61 МБ)](https://github.com/neoru-droid/thief-remastered-ru/releases/latest/download/ThiefRemastered-Movies-RU-1080p-v1.0.zip)** · [VirusTotal (0 / 64)](https://www.virustotal.com/gui/file/dce5ff21f1aca4b447ebffff092fae257350504c85333f2250bcb2716e393949)
-- **[Русификатор The Black Parade v1.1 (ZIP, 40.09 МБ)](https://github.com/neoru-droid/thief-remastered-ru/releases/latest/download/ThiefBlackParade-RU-v1.1.zip)** · [VirusTotal (0 / 38)](https://www.virustotal.com/gui/file/37b7e46fd0f3a0ee01a1be86254da9bc97a69a3ba74d6fb5323f8bad89e1370b)
+- **[Русификатор The Black Parade v1.2 (ZIP, 40.56 МБ)](https://github.com/neoru-droid/thief-remastered-ru/releases/latest/download/ThiefBlackParade-RU-v1.2.zip)** · [VirusTotal (0 / 61)](https://www.virustotal.com/gui/file/23b451a0ca2f2057a8e1fb37f9617f4a12397b0456e9224051d1a60bfcc7ee1c)
 - **[Русская озвучка The Black Parade - Dark Fate Team v1.0 (ZIP, 293.06 МБ)](https://github.com/neoru-droid/thief-remastered-ru/releases/latest/download/ThiefBlackParade-Voice-DarkFate-v1.0.zip)** · [VirusTotal (0 / 64)](https://www.virustotal.com/gui/file/20da632659240eed5c31de7c2a9ee730cece9a1a61e4c6bf9164b87312e29bf8)
 
 [Все версии](https://github.com/neoru-droid/thief-remastered-ru/releases) · [Как установить](#установка) · [Адаптер и гайд для фан-миссий](fm-toolkit/FM_LOCALIZATION_GUIDE.md) · [Руководство в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3850479662) · [Гайд The Black Parade в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3851068778)
 
-Проверено на актуальной версии в Steam (сборка `27108750`, Windows и Steam Deck). Обновление v1.6 ставится прямо поверх прошлых версий без переустановки игры. Пакеты озвучки и перевод **The Black Parade** работают независимо друг от друга и откатываются отдельно.
+Проверено на актуальной версии в Steam (сборка `27108750`, Windows и Steam Deck). Обновление v1.7 ставится прямо поверх прошлых версий без переустановки игры. Пакеты озвучки и перевод **The Black Parade** работают независимо друг от друга и откатываются отдельно.
 
 ![Thief: The Dark Project Remastered - русификатор](docs/screenshots/cover_wide.png)
 
 ## Что входит
 
-### Текстовый русификатор основной игры (v1.6)
+### Текстовый русификатор основной игры (v1.7)
 
 - Выбор варианта текста прямо в установщике (Windows и Steam Deck):
   - **DarkFate (по умолчанию):** классический перевод **Thief Gold** от команды [DarkFate](https://darkfate.org) (текст игры, книги, записки и субтитры роликов) + перевод **neoru-droid** для новых кампаний **«Тусклое зеркало»** и музея **«Хранилище»**.
   - **neoru-droid:** единый перевод на все кампании и музей.
-- Выбор стиля и размера внутриигровых субтитров прямо в установщике: **Классический** (тонкий с засечками, по умолчанию), **Тонкий** (без засечек) или **Ремастер**, и размеры **8 / 10 / 12 / 14 / 17 / 20** (по умолчанию **12**; шрифты книг и свитков при этом не меняются).
+- Выбор стиля и размера внутриигровых субтитров прямо в установщике: **Классический** (тонкий с засечками, по умолчанию), **Тонкий** (без засечек) или **Ремастер**, и размеры **8 / 10 / 12 / 14 / 17 / 20** (по умолчанию **12**).
+- Оформление внутриигровых субтитров по желанию (отдельные галочки в установщике, по умолчанию выключены): **прозрачный фон** (убирает тёмную плашку за текстом) и **цветные субтитры по персонажам** (разные оттенки для Гарретта, Хранителей, стражи, хаммеритов, язычников, магов, воров, знати, слуг и нежити в *Thief Gold* и *«Тусклом зеркале»*).
+- Выбор стиля шрифта книг, свитков и записок: **стиль DarkFate** (по умолчанию: благородный книжный курсив и выразительная старинная антиква для записок) или **рукописные** (как в прошлых версиях).
 - Галочка **«Текстуры мира и вывески»** в установщике (включена по умолчанию): если снять, поставятся только текст, шрифты и перерисованные карты миссий, а уличные вывески и объекты мира останутся оригинальными (при повторном запуске поверх прошлой версии ранее поставленные вывески удаляются автоматически).
 - Встроенный адаптер старых русских фан-миссий (`Адаптировать ФМ` / `Откатить ФМ` в окне установщика и `--adapt-fms` / `--restore-fms` на Steam Deck): переводит тексты старых ФМ в UTF-8, отключает конфликтующие старые бинарные шрифты и сохраняет оригиналы для полного отката.
 - Весь интерфейс, экран запуска с предупреждением о фоточувствительности, настройки, цели миссий, магазин, достижения, книги, записки и субтитры в игре для *Thief Gold* и *«Тусклого зеркала»*.
@@ -39,13 +41,14 @@
 - **Озвучка сюжетных роликов 1080p:** сюжетные брифинги и кат-сцены **Thief Gold** в родном качестве 1080p ремастера с русской аудиодорожкой (видеопоток сохранён без пересжатия).
 - Оба пакета полностью совместимы с текстовым русификатором, хранят отдельные резервные копии и удаляются независимо друг от друга.
 
-### Кампания The Black Parade (текст v1.1 и русская озвучка Dark Fate Team v1.0)
+### Кампания The Black Parade (текст v1.2 и русская озвучка Dark Fate Team v1.0)
 
 - Выбор варианта текста прямо в установщике (Windows и Steam Deck):
   - **Dark Fate Team (по умолчанию):** классический перевод кампании от команды [Dark Fate Team](https://darkfate.org), адаптированный под версию 1.1.1 из Мастерской Steam.
   - **neoru-droid:** альтернативный перевод текста, книг и субтитров с восстановленными вступительными цитатами Хранителей в брифингах и роликах.
+- Выбор стиля шрифта книг и записок (**стиль DarkFate** по умолчанию или **рукописные**) и опциональная галочка **«Цветные по персонажам»** для реплик в самой кампании (палитра и прозрачный фон подхватываются из базового русификатора `v1.7+`).
 - Все 10 миссий кампании: описание, цели, новое снаряжение, книги, дневники, письма, таблички и субтитры в роликах и диалогах.
-- Перерисованы на русский карты миссий, иллюстрированные страницы книг, вывески и указатели в мире игры от **Dark Fate Team**, подобраны рукописные кириллические шрифты.
+- Перерисованы на русский карты миссий, иллюстрированные страницы книг, вывески и указатели в мире игры от **Dark Fate Team**.
 - **Отдельный пакет русской озвучки Dark Fate Team (`v1.0`):** сюжетные ролики с русскими титрами и озвучка диалогов в игре. Ставится и удаляется независимо от текстового русификатора.
 
 ![Thief: The Black Parade - русификатор](docs/screenshots/tbp_cover_wide.png)
@@ -54,8 +57,8 @@
 
 ### Текстовый русификатор основной игры (Windows и Steam Deck)
 
-1. Скачайте и распакуйте `ThiefRemastered-RU-v1.6.zip` в любую временную папку.
-2. На Windows запустите `ThiefRemastered-RU-Install.bat`, выберите вариант перевода (**DarkFate** по умолчанию или **neoru-droid**), стиль и размер субтитров, при желании снимите галочку **«Текстуры мира и вывески»** (карты миссий ставятся всегда) и нажмите **Установить русификатор** (если игра стоит в другой папке или из GOG, выберите её кнопкой **«Обзор...»**). На Steam Deck / Linux выполните в терминале `./install-steamdeck.sh` (при желании с `--variant darkfate|neoru`, `--subtitle-font classic|sans|remaster`, `--subtitle-size 8|10|12|14|17|20` и `--no-world-textures`).
+1. Скачайте и распакуйте `ThiefRemastered-RU-v1.7.zip` в любую временную папку.
+2. На Windows запустите `ThiefRemastered-RU-Install.bat`, выберите вариант перевода (**DarkFate** по умолчанию или **neoru-droid**), стиль и размер субтитров, шрифт книг (**стиль DarkFate** или **рукописные**), при желании отметьте **«Прозрачный фон»** и **«Цветные по персонажам»** или снимите галочку **«Текстуры мира и вывески»**, и нажмите **Установить русификатор** (если игра стоит в другой папке или из GOG, выберите её кнопкой **«Обзор...»**). На Steam Deck / Linux выполните в терминале `./install-steamdeck.sh` (опции: `--variant darkfate|neoru`, `--subtitle-font classic|sans|remaster`, `--subtitle-size 8|10|12|14|17|20`, `--book-font darkfate|handwritten`, `--transparent-subtitles`, `--colored-subtitles`, `--no-world-textures`).
 3. Если игра открылась на английском, выберите **Русский** в `Options -> Game -> Language`.
 4. Для запуска старых русских фан-миссий из локальной папки `fms/` в том же окне установщика нажмите **Адаптировать ФМ** (откат - **Откатить ФМ**; на Steam Deck: `./install-steamdeck.sh --adapt-fms` и `--restore-fms`).
 5. Чтобы удалить перевод, запустите установщик повторно и нажмите **Вернуть оригинал** (на Steam Deck: `./install-steamdeck.sh --uninstall`).
@@ -77,22 +80,22 @@
 ### Кампания The Black Parade (текст и озвучка, Windows и Steam Deck)
 
 1. Подпишитесь на **The Black Parade** в [Мастерской Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3850240513).
-2. Скачайте и распакуйте `ThiefBlackParade-RU-v1.1.zip` (текст, карты и вывески) и при желании `ThiefBlackParade-Voice-DarkFate-v1.0.zip` (русская озвучка диалогов и роликов) в любую временную папку.
-3. На Windows запустите `ThiefBlackParade-RU-Install.bat` (выберите **Dark Fate Team** по умолчанию или **neoru-droid**) и/или `ThiefBlackParade-Voice-Install.bat`. На Steam Deck / Linux выполните `./install-steamdeck.sh` внутри распакованной папки нужного архива (для текста можно указать `--variant darkfate` или `--variant neoru`).
+2. Скачайте и распакуйте `ThiefBlackParade-RU-v1.2.zip` (текст, карты и вывески) и при желании `ThiefBlackParade-Voice-DarkFate-v1.0.zip` (русская озвучка диалогов и роликов) в любую временную папку.
+3. На Windows запустите `ThiefBlackParade-RU-Install.bat` (выберите **Dark Fate Team** по умолчанию или **neoru-droid**, шрифт книг и при желании цветные субтитры) и/или `ThiefBlackParade-Voice-Install.bat`. На Steam Deck / Linux выполните `./install-steamdeck.sh` внутри распакованной папки нужного архива (для текста доступны `--variant darkfate|neoru`, `--book-font darkfate|handwritten` и `--colored-subtitles`).
 4. Для удаления и возврата оригинала запустите нужный установщик повторно и нажмите **Вернуть оригинал** (на Steam Deck: `./install-steamdeck.sh --uninstall`). Оба пакета хранят независимые резервные копии.
 
 `SHA-256`:
-- `ThiefRemastered-RU-v1.6.zip`: `3e56d9fdd312ea25391fa6790c1846dc5a0c09e6f75bd405c4219feae5c7854c`
+- `ThiefRemastered-RU-v1.7.zip`: `600fc7a7763e238587dc7d4d1718f0b86ebad50bb908765a68a72d6c32615aa7`
 - `ThiefRemastered-Voice-WebCool-v1.0.1.zip`: `9913247c363ee0b655c729d4a63fde9f541b9763a85b94da13a131434901863f`
 - `ThiefRemastered-Movies-RU-1080p-v1.0.zip`: `dce5ff21f1aca4b447ebffff092fae257350504c85333f2250bcb2716e393949`
-- `ThiefBlackParade-RU-v1.1.zip`: `37b7e46fd0f3a0ee01a1be86254da9bc97a69a3ba74d6fb5323f8bad89e1370b`
+- `ThiefBlackParade-RU-v1.2.zip`: `23b451a0ca2f2057a8e1fb37f9617f4a12397b0456e9224051d1a60bfcc7ee1c`
 - `ThiefBlackParade-Voice-DarkFate-v1.0.zip`: `20da632659240eed5c31de7c2a9ee730cece9a1a61e4c6bf9164b87312e29bf8`
 
 ## Скриншоты
 
 ### The Black Parade
 
-![Установщик The Black Parade v1.1 с выбором перевода Dark Fate Team или neoru-droid](docs/screenshots/tbp_v11_installer_text.png)
+![Установщик The Black Parade v1.2 с выбором перевода, шрифта книг и цветных субтитров](docs/screenshots/tbp_v12_installer_text.png)
 
 ![Установщик русской озвучки The Black Parade от Dark Fate Team v1.0](docs/screenshots/tbp_v10_installer_voice.png)
 
@@ -112,7 +115,13 @@
 
 ### Основная игра (Thief Gold, «Тусклое зеркало» и «Хранилище»)
 
-![Установщик v1.6 с выбором перевода, стиля и размера субтитров и галочкой текстур мира](docs/screenshots/v16_installer.png)
+![Установщик v1.7 с настройками прозрачного фона, цветных субтитров и шрифта книг DarkFate](docs/screenshots/v17_installer.png)
+
+![Прозрачный фон и янтарный цвет субтитров Наставника Хранителей в обучающей миссии](docs/screenshots/v17_subtitles_keeper_transparent.png)
+
+![Прозрачный фон и стально-синий цвет субтитров стражи у поместья лорда Баффорда](docs/screenshots/v17_subtitles_guard_transparent.png)
+
+![Пергаментный свиток «Заказ Жервезиуса» в новом книжном стиле DarkFate](docs/screenshots/v17_scroll_darkfate_font.png)
 
 ![Исправленные субтитры брифинга третьей миссии «В глубинах Костяного склепа» в варианте DarkFate](docs/screenshots/v16_b04_subtitles.png)
 
@@ -159,6 +168,12 @@
 ![Русские субтитры к эпиграфу брифинга «Тусклого зеркала»](docs/screenshots/07_ttm_epigraph_srt_ru.png)
 
 ## История обновлений
+
+### v1.7 и The Black Parade v1.2 (2026-12-09)
+
+- Добавил в установщик галочку **«Прозрачный фон»** для внутриигровых субтитров (по умолчанию выключена, Windows и Steam Deck, спасибо `Nhisti` за идею): полностью убирает тёмную подложку за репликами в игре.
+- Добавил опцию **«Цветные по персонажам»** для внутриигровых субтитров (по умолчанию выключена, в основной игре и в *The Black Parade v1.2*): у Гарретта, Хранителей, стражи, хаммеритов, язычников, магов, воров, знати, слуг и нежити свои читаемые оттенки прямо в диалогах.
+- Обновил шрифты книг, свитков и записок в стиле классического русификатора **DarkFate** (выбраны по умолчанию в основной игре и в *The Black Parade v1.2*), с возможностью в один клик переключиться обратно на рукописный вариант прямо в установщике.
 
 ### v1.6 (2026-12-08)
 
