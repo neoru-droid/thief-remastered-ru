@@ -102,7 +102,7 @@
   "rmlui/map::$clearNote": "Удалить заметку",
   "rmlui/shop::$title": "Магазин",
   "rmlui/shop::$cash": "Золото",
-  "rmlui/shop::$fullCash": "Золото: {{ cash }} з.",
+  "rmlui/shop::$fullCash": "Золото: {{ cash }}",
   "rmlui/shop::$wares": "Товары",
   "rmlui/shop::$inventory": "Инвентарь",
   "rmlui/shop::$itemsPurchased": "Купленные предметы",
