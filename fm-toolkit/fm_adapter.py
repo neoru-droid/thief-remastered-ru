@@ -10,6 +10,9 @@ import os
 from pathlib import Path
 import re
 import shutil
+import stat
+import sys
+import time
 from typing import Any, Sequence
 import zipfile
 
@@ -43,6 +46,163 @@ def _sha256_file(path: Path) -> str:
         for chunk in iter(lambda: fh.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def _clear_win32_readonly(path: Path) -> None:
+    try:
+        import ctypes
+
+        attrs = ctypes.windll.kernel32.GetFileAttributesW(str(path))
+        if attrs != -1 and (attrs & 0x3):
+            ctypes.windll.kernel32.SetFileAttributesW(str(path), attrs & ~0x3)
+    except Exception:
+        pass
+
+
+def _clear_readonly_attr(path: Path) -> None:
+    if not path.exists():
+        return
+    if sys.platform == "win32":
+        _clear_win32_readonly(path)
+    try:
+        os.chmod(path, path.stat().st_mode | stat.S_IWRITE)
+    except OSError:
+        pass
+
+
+def _atomic_replace(src: Path, dst: Path) -> None:
+    _clear_readonly_attr(src)
+    _clear_readonly_attr(dst)
+    last_err: OSError | None = None
+    for attempt in range(1, 6):
+        try:
+            os.replace(src, dst)
+            return
+        except OSError as exc:
+            last_err = exc
+            _clear_readonly_attr(dst)
+            time.sleep(0.2 * attempt)
+    assert last_err is not None
+    raise last_err
+
+
+def _split_safe_rel_parts(rel: str) -> list[str]:
+    norm = rel.replace("\\", "/")
+    if not norm or norm.startswith("/") or "\x00" in norm or ":" in norm:
+        raise ValueError(f"Unsafe relative path in manifest: {rel}")
+    parts = [p for p in norm.split("/") if p and p != "."]
+    if not parts or any(p == ".." for p in parts):
+        raise ValueError(f"Invalid relative path in manifest: {rel}")
+    return parts
+
+
+def _assert_safe_rel_path(root: Path, rel: str) -> Path:
+    parts = _split_safe_rel_parts(rel)
+    root_res = root.resolve()
+    cur = root_res
+    for part in parts:
+        cur = cur / part
+        if cur.is_symlink():
+            raise ValueError(f"Symlink detected at path: {cur}")
+    try:
+        cur.resolve().relative_to(root_res)
+    except ValueError as exc:
+        raise ValueError(f"Path escapes {root}: {rel}") from exc
+    return cur
+
+
+def _try_rmdir_safe(path: Path) -> None:
+    if path.is_symlink():
+        return
+    try:
+        path.rmdir()
+    except OSError:
+        pass
+
+
+def _prune_empty_parents(path: Path, stop_root: Path) -> None:
+    stop_res = stop_root.resolve()
+    cur = path
+    while cur.is_dir() and not cur.is_symlink():
+        try:
+            cur_res = cur.resolve()
+        except OSError:
+            break
+        if cur_res == stop_res:
+            break
+        try:
+            cur_res.relative_to(stop_res)
+        except ValueError:
+            break
+        try:
+            cur.rmdir()
+        except OSError:
+            break
+        cur = cur.parent
+
+
+def _remove_empty_dirs_bottom_up(root: Path, *, include_root: bool = True) -> None:
+    if not root.is_dir() or root.is_symlink():
+        return
+    for dir_str, dirnames, _filenames in os.walk(root, topdown=False, followlinks=False):
+        dir_p = Path(dir_str)
+        if dir_p.is_symlink():
+            continue
+        for sub in dirnames:
+            _try_rmdir_safe(dir_p / sub)
+    if include_root:
+        _try_rmdir_safe(root)
+
+
+def _preflight_tracked_files(
+    root: Path,
+    rel_paths: list[str],
+    hashes: dict[str, str] | None = None,
+) -> list[tuple[str, Path]]:
+    hash_map = {str(k).replace("\\", "/").lower(): str(v).lower() for k, v in (hashes or {}).items()}
+    verified: list[tuple[str, Path]] = []
+    for rel in rel_paths:
+        target = _assert_safe_rel_path(root, rel)
+        if not target.exists():
+            continue
+        if not target.is_file():
+            raise ValueError(f"Expected regular file, found non-file: {target}")
+        expected = hash_map.get(rel.replace("\\", "/").lower(), "")
+        if expected and _sha256_file(target) != expected:
+            raise ValueError(
+                f"Restore aborted: {rel} was modified after backup. Backup and manifest preserved."
+            )
+        verified.append((rel, target))
+    return verified
+
+
+def _unlink_verified_files(root: Path, verified: list[tuple[str, Path]]) -> int:
+    removed = 0
+    for _rel, target in verified:
+        if target.exists() and not target.is_symlink() and target.is_file():
+            _clear_readonly_attr(target)
+            target.unlink()
+            removed += 1
+            _prune_empty_parents(target.parent, root)
+    return removed
+
+
+def _collect_safe_folder_files(folder: Path) -> list[tuple[str, Path]]:
+    if not folder.is_dir() or folder.is_symlink():
+        raise ValueError(f"Fan mission folder is not a regular directory: {folder}")
+    items: list[tuple[str, Path]] = []
+    for root_str, dirnames, filenames in os.walk(folder, topdown=True, followlinks=False):
+        root_p = Path(root_str)
+        for sub in dirnames:
+            if (root_p / sub).is_symlink():
+                raise ValueError(f"Symlink detected inside fan mission folder: {root_p / sub}")
+        for fname in sorted(filenames):
+            fp = root_p / fname
+            if fp.is_symlink():
+                raise ValueError(f"Symlink detected inside fan mission folder: {fp}")
+            if fp.is_file():
+                items.append((fp.relative_to(folder).as_posix(), fp))
+    return sorted(items, key=lambda pair: pair[0].lower())
 
 
 def decode_fm_text(data: bytes) -> str:
@@ -85,6 +245,38 @@ def _save_manifest(bak_root: Path, archives: dict[str, dict[str, Any]]) -> None:
     mpath.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def _pack_single_folder(
+    item: Path,
+    fms_dir: Path,
+    bak_root: Path,
+    archives: dict[str, dict[str, Any]],
+) -> None:
+    zip_path = fms_dir / f"{item.name}.zip"
+    folder_files = _collect_safe_folder_files(item)
+    bak_folder = _assert_safe_rel_path(bak_root, f"folders/{item.name}")
+    if not bak_folder.exists():
+        shutil.copytree(item, bak_folder, symlinks=False)
+    tmp_zip = zip_path.with_suffix(".zip.neoru_tmp")
+    try:
+        with zipfile.ZipFile(tmp_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            for rel, fp in folder_files:
+                zf.write(fp, rel)
+        _atomic_replace(tmp_zip, zip_path)
+    finally:
+        tmp_zip.unlink(missing_ok=True)
+    meta_files = [{"rel": rel, "sha256": _sha256_file(fp)} for rel, fp in folder_files]
+    verified = _preflight_tracked_files(item, [rel for rel, _fp in folder_files])
+    _unlink_verified_files(item, verified)
+    _remove_empty_dirs_bottom_up(item, include_root=True)
+    archives[zip_path.name] = {
+        "packed_from_folder": True,
+        "folder_name": item.name,
+        "folder_files": meta_files,
+        "orig_sha256": "",
+        "patched_sha256": _sha256_file(zip_path),
+    }
+
+
 def _pack_unpacked_folders(
     fms_dir: Path,
     bak_root: Path,
@@ -94,30 +286,13 @@ def _pack_unpacked_folders(
 ) -> int:
     packed = 0
     for item in sorted(fms_dir.iterdir(), key=lambda p: p.name.lower()):
-        if not item.is_dir() or item.name.lower() in SKIP_FOLDERS:
+        if not item.is_dir() or item.is_symlink() or item.name.lower() in SKIP_FOLDERS:
             continue
-        zip_path = fms_dir / f"{item.name}.zip"
-        if zip_path.exists():
+        if (fms_dir / f"{item.name}.zip").exists():
             continue
         packed += 1
-        if dry_run:
-            continue
-        bak_folder = bak_root / "folders" / item.name
-        if not bak_folder.exists():
-            shutil.copytree(item, bak_folder)
-        tmp_zip = zip_path.with_suffix(".zip.neoru_tmp")
-        with zipfile.ZipFile(tmp_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-            for file_path in sorted(item.rglob("*")):
-                if file_path.is_file():
-                    zf.write(file_path, file_path.relative_to(item).as_posix())
-        os.replace(tmp_zip, zip_path)
-        shutil.rmtree(item)
-        archives[zip_path.name] = {
-            "packed_from_folder": True,
-            "folder_name": item.name,
-            "orig_sha256": "",
-            "patched_sha256": _sha256_file(zip_path),
-        }
+        if not dry_run:
+            _pack_single_folder(item, fms_dir, bak_root, archives)
     return packed
 
 
@@ -188,9 +363,10 @@ def _adapt_single_zip(
             bak_zip.parent.mkdir(parents=True, exist_ok=True)
             if not bak_zip.exists():
                 shutil.copy2(zip_path, bak_zip)
+                _clear_readonly_attr(bak_zip)
             meta.setdefault("orig_sha256", _sha256_file(bak_zip))
         assert tmp_zip is not None
-        os.replace(tmp_zip, zip_path)
+        _atomic_replace(tmp_zip, zip_path)
         meta["patched_sha256"] = _sha256_file(zip_path)
         meta["converted_texts"] = conv
         meta["disabled_fonts"] = dis
@@ -236,43 +412,77 @@ def adapt_fms_dir(
     return AdaptSummary(scanned, packed, adapted, total_texts, total_fonts)
 
 
-def _restore_one_folder(fms_dir: Path, bak_root: Path, live_zip: Path, folder_name: str) -> int:
-    if live_zip.exists():
-        live_zip.unlink()
-    bak_folder = bak_root / "folders" / folder_name
+def _extract_folder_restore_spec(meta: dict[str, Any], bak_folder: Path) -> tuple[list[str], dict[str, str]]:
+    raw_items = meta.get("folder_files")
+    if isinstance(raw_items, list) and raw_items:
+        rels = [str(it["rel"]) for it in raw_items if isinstance(it, dict) and it.get("rel")]
+        hashes = {
+            str(it["rel"]): str(it.get("sha256", "")).lower()
+            for it in raw_items
+            if isinstance(it, dict) and it.get("rel") and it.get("sha256")
+        }
+        return rels, hashes
+    return [rel for rel, _fp in _collect_safe_folder_files(bak_folder)], {}
+
+
+def _restore_one_folder(fms_dir: Path, bak_root: Path, live_zip: Path, meta: dict[str, Any]) -> int:
+    folder_name = str(meta.get("folder_name", ""))
+    bak_folder = _assert_safe_rel_path(bak_root, f"folders/{folder_name}")
     if not bak_folder.is_dir():
+        if live_zip.exists():
+            _clear_readonly_attr(live_zip)
+            live_zip.unlink()
         return 0
-    live_folder = fms_dir / folder_name
+    rels, hashes = _extract_folder_restore_spec(meta, bak_folder)
+    verified_bak = _preflight_tracked_files(bak_folder, rels, hashes)
+    live_folder = _assert_safe_rel_path(fms_dir, folder_name)
     if live_folder.exists():
-        shutil.rmtree(live_folder)
-    shutil.copytree(bak_folder, live_folder)
+        verified_live = _preflight_tracked_files(live_folder, rels)
+        _unlink_verified_files(live_folder, verified_live)
+        _remove_empty_dirs_bottom_up(live_folder, include_root=True)
+    shutil.copytree(bak_folder, live_folder, symlinks=False, dirs_exist_ok=True)
+    if live_zip.exists():
+        _clear_readonly_attr(live_zip)
+        live_zip.unlink()
+    _unlink_verified_files(bak_folder, verified_bak)
+    _remove_empty_dirs_bottom_up(bak_folder, include_root=True)
     return 1
 
 
 def _restore_one_zip(bak_root: Path, live_zip: Path, zip_name: str, expected_sha: str) -> int:
-    bak_zip = bak_root / "zips" / zip_name
+    bak_zip = _assert_safe_rel_path(bak_root, f"zips/{zip_name}")
     if not bak_zip.is_file():
         return 0
     if expected_sha and _sha256_file(bak_zip) != expected_sha.lower():
         raise ValueError(f"Повреждена резервная копия: {zip_name}")
+    _clear_readonly_attr(live_zip)
     shutil.copy2(bak_zip, live_zip)
+    _clear_readonly_attr(live_zip)
+    _clear_readonly_attr(bak_zip)
+    bak_zip.unlink(missing_ok=True)
     return 1
 
 
 def restore_fms_dir(fms_dir: Path) -> RestoreSummary:
     """Restore all adapted fan missions inside fms_dir byte-for-byte from _backup_neoru."""
     bak_root = fms_dir / BACKUP_DIR_NAME
+    if bak_root.is_symlink():
+        raise ValueError(f"Backup directory is a symlink: {bak_root}")
     archives = _load_manifest(bak_root)
     if not archives:
         return RestoreSummary(0, 0)
     rest_zips = rest_folders = 0
     for zip_name, meta in archives.items():
-        live_zip = fms_dir / zip_name
+        live_zip = _assert_safe_rel_path(fms_dir, zip_name)
         if meta.get("packed_from_folder"):
-            rest_folders += _restore_one_folder(fms_dir, bak_root, live_zip, str(meta.get("folder_name", "")))
+            rest_folders += _restore_one_folder(fms_dir, bak_root, live_zip, meta)
         else:
             rest_zips += _restore_one_zip(bak_root, live_zip, zip_name, str(meta.get("orig_sha256", "")))
-    shutil.rmtree(bak_root, ignore_errors=True)
+    mpath = bak_root / MANIFEST_NAME
+    if mpath.is_file() and not mpath.is_symlink():
+        _clear_readonly_attr(mpath)
+        mpath.unlink(missing_ok=True)
+    _remove_empty_dirs_bottom_up(bak_root, include_root=True)
     return RestoreSummary(rest_zips, rest_folders)
 
 
