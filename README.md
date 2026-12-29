@@ -300,9 +300,9 @@
 
 > **Про термины:** сохранён единый глоссарий для основной игры и *The Black Parade*: слово *taffer* - **таффер**, фракции - **Хранители**, **Хаммериты**, **Язычники**, **Механисты**, антагонист - **Трикстер**, главный герой TBP - **Хьюм**, кампания и орден - **Чёрный парад**.
 
-## Обратная связь и правки
+## Обратная связь
 
-Перевод сделан нейросетью и проверен в игре. Если заметите опечатку или косяк - напишите в [Issues](https://github.com/neoru-droid/thief-remastered-ru/issues), поправлю.
+Перевод сделан нейросетью и проверен в игре. Если нашли опечатку, неточный термин или обрезание строки, скиньте скриншот в комментариях под [открытым постом перевода на Boosty](https://boosty.to/cd_tixo/posts/dbe332a7-cc30-4a99-807e-0db97b700c33?utm_source=github&utm_medium=readme_feedback&utm_campaign=thief-remastered) (без регистрации на GitHub) или откройте [Issue на GitHub](https://github.com/neoru-droid/thief-remastered-ru/issues/new?template=translation_fix.md), поправлю.
 Таблицы перевода открыты в папках `translations/` и `translations/black_parade/` под лицензией MIT, правки можно предложить через Pull Request прямо на GitHub.
 
 ## Другие бесплатные русификаторы
